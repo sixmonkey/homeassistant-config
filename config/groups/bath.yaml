@@ -1,0 +1,12 @@
+name: Bad
+icon: mdi:shower
+entities:
+  - scene.bath_dark
+  - scene.bath_dimmed
+  - scene.bath_lit
+  - scene.bath_bright
+  - scene.bath_brighter
+
+  - light.bath_ceiling
+
+  - binary_sensor.bath_presence

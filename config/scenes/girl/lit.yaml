@@ -1,0 +1,22 @@
+id: girl_lit
+name: girl_lit
+entities:
+  light.girl_ceiling_1:
+    state: true
+    brightness: 1
+
+  light.girl_desk_1:
+    state: true
+    brightness: 1
+
+  light.girl_aside_1:
+    state: true
+    brightness: 100
+    rgb_color:
+      - 255
+      - 192
+      - 141
+    effect: colorloop
+
+  switch.girl_adaptive_lighing:
+    state: true

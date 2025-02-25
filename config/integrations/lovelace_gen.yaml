@@ -1,0 +1,26 @@
+lovelace_gen:
+  rooms:
+    - id: living
+      name: "Wohnzimmer"
+      icon: mdi:sofa-outline
+    - id: dining
+      name: "Esszimmer"
+      icon: mdi:table-furniture
+    - id: kitchen
+      name: "Küche"
+      icon: mdi:countertop-outline
+    - id: boy
+      name: !secret name_boy
+      icon: mdi:baby-face-outline
+    - id: girl
+      name: !secret name_girl
+      icon: mdi:face-woman
+    - id: bath
+      name: "Bad"
+      icon: mdi:shower
+    - id: rest
+      name: "Toilette"
+      icon: mdi:toilet
+    - id: hall
+      name: "Flur"
+      icon: mdi:door

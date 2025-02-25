@@ -1,0 +1,22 @@
+id: girl_dimmed
+name: girl_dimmed
+entities:
+  light.girl_ceiling_1:
+    state: false
+    brightness: 1
+
+  light.girl_desk_1:
+    state: true
+    brightness: 1
+
+  light.girl_aside_1:
+    state: true
+    brightness: 1
+    rgb_color:
+      - 255
+      - 112
+      - 86
+    effect: none
+
+  switch.girl_adaptive_lighing:
+    state: false

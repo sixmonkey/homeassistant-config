@@ -1,0 +1,20 @@
+|-
+  {% set wetter = {
+    'sunny': '☀️',
+    'partlycloudy': '⛅',
+    'cloudy': '☁️',
+    'rainy': '🌧️',
+    'pouring': '⛈️',
+    'snowy': '❄️',
+    'fog': '🌫️',
+    'clear-night': '🌙',
+    'lightning-rainy': '⛈️'
+  } %} {% set stunde = now().hour %} {% set temp = state_attr('weather.forecast_lovenest', 'temperature') | float | round(0) %} {% set temp_in = states('sensor.living_temperature') | float | round(0) %} {% set lichter = states.light | selectattr('state','eq','on') | list | count %} {% set next_trash = states('sensor.next_trash') | int(-1) %}
+  {% if stunde < 12 %} Guten Morgen 🌞,<br> {% elif stunde < 18 %} Guten Tag 🌞,<br> {% else %} Guten Abend 🌙,<br> {% endif %}
+  _»{{ states('sensor.random_quote') }}«_<br> – {{ state_attr('sensor.random_quote', 'authorName') }}
+
+  Draußen sind es gerade {{ temp }}°C {{ wetter[states('weather.forecast_lovenest')] or '🌡️' }}, in der Wohnung etwa {{ temp_in }}°C.
+  {% if lichter == 0 %} Im Moment ist alles dunkel 🌚. {% elif lichter == 1 %} Im Moment brennt ein Licht 💡. {% else %} Im Moment brennen {{ lichter }} Lichter 💡. {% endif %}
+  {% if is_state('calendar.betreuung','on') %} Die Kids sind heute da 💖, {% else %} Die Kids sind heute nicht da 😞, {% endif %} und der nächste Bus zum Hauptbahnhof fährt in {{ states('sensor.bus_richtung_hauptbahnhof') }} Minuten 🚌.
+  {% if next_trash == 0 %} Außerdem wird heute {{ state_attr('sensor.next_trash', 'type') }} abgeholt. {% endif %}
+  {% if stunde >= 18 %} {% if next_trash == 1 %} Denk daran: Morgen wird {{ state_attr('sensor.next_trash', 'type') }} abgeholt 🗑️. {% endif %} Hab eine ruhige Nacht 💤 {% endif %}

@@ -1,0 +1,11 @@
+binary_sensor:
+    - default_entity_id: binary_sensor.tv_state
+      unique_id: tv_state
+      state: "{{ 'Active Source' in state_attr('media_player.living_tv', 'adb_response') }}"
+      name: "Fernseher"
+      icon: >
+        {% if is_state("binary_sensor.tv_state", "on") %}
+          mdi:television-classic
+        {% else %}
+          mdi:television-classic-off
+        {% endif %}

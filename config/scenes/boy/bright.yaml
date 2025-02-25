@@ -1,0 +1,13 @@
+id: boy_bright
+name: boy_bright
+entities:
+  light.boy_ceiling_1:
+    state: true
+    brightness: 100
+
+  light.boy_aside_1:
+    state: true
+    effect: colorloop
+
+  light.boy_aside_2:
+    state: false

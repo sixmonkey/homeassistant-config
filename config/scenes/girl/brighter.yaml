@@ -1,0 +1,22 @@
+id: girl_brighter
+name: girl_brighter
+entities:
+  light.girl_ceiling_1:
+    state: true
+    brightness: 255
+
+  light.girl_desk_1:
+    state: true
+    brightness: 255
+
+  light.girl_aside_1:
+    state: true
+    brightness: 255
+    rgb_color:
+      - 255
+      - 255
+      - 255
+    effect: none
+
+  switch.girl_adaptive_lighing:
+    state: false

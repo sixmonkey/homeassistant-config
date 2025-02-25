@@ -1,0 +1,7 @@
+binary_sensor:
+  - default_entity_id: "binary_sensor.rest_toilet_lid"
+    name: rest_toilet_lid
+    unique_id: rest_toilet_lid
+    device_class: opening
+    availability: "{{ state_attr('binary_sensor.rest_vibration', 'orientation') is not none }}"
+    state: "{{ state_attr('binary_sensor.rest_vibration', 'orientation')[1] | int(0) > 45 }}"

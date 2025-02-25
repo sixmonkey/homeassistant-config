@@ -1,0 +1,43 @@
+rest:
+  resource: https://api.energy-charts.info/price?bzn=DE-LU
+  scan_interval: 3600
+  verify_ssl: false
+  headers:
+    Content-Type: application/json
+    User-Agent: Home Assistant
+    Accept-Encoding: identity
+  sensor:
+    # 📈 1. Aktueller Spotpreis (ct/kWh, netto)
+    - name: Strompreis aktuell (Spot)
+      unique_id: electricity_price_spot_now
+      unit_of_measurement: "ct/kWh"
+      value_template: >
+        {% set now = as_timestamp(now()) | int %}
+        {% set index = value_json.unix_seconds.index(now - (now % 3600)) %}
+        {% set eur_mwh = value_json.price[index] %}
+        {{ (eur_mwh / 10) | round(2) }}
+
+    # 🔎 2. Aktueller Rabot-Preis (inkl. Aufschläge, brutto)
+    - name: Rabot Strompreis aktuell
+      unique_id: rabot_electricity_price_now
+      unit_of_measurement: "ct/kWh"
+      value_template: >
+        {% set now = as_timestamp(now()) | int %}
+        {% set index = value_json.unix_seconds.index(now - (now % 3600)) %}
+        {% set spot = value_json.price[index] / 10 %}
+        {% set zuschlag_netto = 15.9 %}
+        {% set brutto = (spot + zuschlag_netto) * 1.07 %}
+        {{ brutto | round }}
+
+    # 🔮 3. Nächster Rabot-Preis (brutto, Vorschau)
+    - name: Rabot Strompreis nächste Stunde
+      unique_id: rabot_electricity_price_next
+      unit_of_measurement: "ct/kWh"
+      value_template: >
+        {% set now = as_timestamp(now()) | int %}
+        {% set next_hour = now - (now % 3600) + 3600 %}
+        {% set index = value_json.unix_seconds.index(next_hour) %}
+        {% set spot = value_json.price[index] / 10 %}
+        {% set zuschlag_netto = 15.9 %}
+        {% set brutto = (spot + zuschlag_netto) * 1.07 %}
+        {{ brutto | round }}

@@ -1,0 +1,31 @@
+name: Wohnzimmer
+icon: mdi:sofa-outline
+entities:
+  - scene.living_dark
+  - scene.living_dimmed
+  - scene.living_lit
+  - scene.living_bright
+  - scene.living_brighter
+
+  - light.living_ceiling_1
+  - light.living_wall_1 # Wandlampe
+  - light.living_desk_1 # Schreibtisch
+  - light.living_desk_2 # Häuschen 1
+  - light.living_desk_3 # Häuschen 2
+  - light.living_desk_4 # Nachtlampe
+  - light.living_desk_5 # Kugel
+  - light.living_aside_1 # Stocubo ?
+
+  - sensor.living_remote_1_battery
+  - sensor.living_multisensor_battery
+  - sensor.living_temperature
+  - sensor.living_humidity
+  - sensor.living_pressure
+  - sensor.living_illuminance # ?
+  - sensor.living_voltage
+
+  - binary_sensor.living_presence
+  - binary_sensor.living_door # ?
+  - binary_sensor.tv_state
+
+  - switch.living_adaptive_lighting

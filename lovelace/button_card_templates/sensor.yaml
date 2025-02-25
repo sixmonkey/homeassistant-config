@@ -1,0 +1,7 @@
+template: binary_sensor
+show_name: true
+styles:
+  icon:
+    - width: 90%
+    - height: 90%
+    - filter: brightness(.5) grayscale(1)

@@ -1,0 +1,18 @@
+id: boy_lit
+name: boy_lit
+entities:
+  light.boy_ceiling_1:
+    state: true
+    brightness: 100
+
+  light.boy_aside_1:
+    state: true
+    brightness: 1
+    rgb_color:
+      - 255
+      - 132
+      - 0
+    effect: none
+
+  light.boy_aside_2:
+    state: false

@@ -1,0 +1,19 @@
+name: Esszimmer
+icon: mdi:table-furniture
+entities:
+  - light.dining_ceiling_1
+  - light.dining_aside_1
+
+  - scene.dining_dimmed
+  - scene.dining_lit
+  - scene.dining_bright
+
+  - binary_sensor.dining_presence
+
+  - switch.dining_adaptive_lighting
+
+  - sensor.dining_pressure
+  - sensor.dining_humidity
+  - sensor.dining_temperature
+
+  - input_boolean.dining_motion_triggered

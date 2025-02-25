@@ -1,0 +1,13 @@
+id: dining_bright
+name: dining_bright
+entities:
+  light.dining_ceiling_1:
+    state: true
+    brightness: 255
+
+  light.dining_aside_1:
+    state: true
+    brightness: 255
+
+  switch.dining_adaptive_lighting:
+    state: false

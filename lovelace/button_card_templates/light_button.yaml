@@ -1,0 +1,7 @@
+template: entity_button
+name: >
+  [[[ return entity.attributes.friendly_name || entity.entity_id; ]]]
+hold_action:
+  action: more-info
+double_tap_action:
+  action: more-info

@@ -1,0 +1,18 @@
+name: Flur
+icon: mdi:door
+entities:
+  - light.hall_ceiling_1
+
+  - switch.hall_adaptive_lighting
+
+  - input_boolean.hall_motion_triggered
+
+  - binary_sensor.hall_presence
+
+  - sensor.hall_presence_1_battery
+  - sensor.hall_presence_2_battery
+  - sensor.hall_temperature
+  - sensor.hall_illuminance
+
+  - scene.hall_lit
+  - scene.hall_bright

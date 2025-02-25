@@ -1,0 +1,14 @@
+name: Toilette
+icon: mdi:toilet
+entities:
+  - scene.rest_dimmed
+  - scene.rest_lit
+  - scene.rest_bright
+
+  - light.rest_ceiling_1
+
+  - switch.rest_adaptive_lighting
+
+  - input_boolean.rest_motion_triggered
+
+  - binary_sensor.rest_presence

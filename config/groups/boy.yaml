@@ -1,0 +1,14 @@
+name: !secret name_boy
+icon: mdi:baby-face-outline
+entities:
+  - scene.boy_dark
+  - scene.boy_dimmed
+  - scene.boy_lit
+  - scene.boy_bright
+  - scene.boy_brighter
+
+  - light.boy_ceiling_1
+  - light.boy_aside_1
+  - light.boy_aside_2
+
+  - switch.boy_adaptive_lighting

@@ -1,0 +1,12 @@
+light:
+  - name: "Schränke"
+    default_entity_id: light.kitchen_aside_2
+    state: "{{ states('switch.kitchen_outlet_2') }}"
+    turn_on:
+      action: switch.turn_on
+      target:
+        entity_id: switch.kitchen_outlet_2
+    turn_off:
+      action: switch.turn_off
+      target:
+        entity_id: switch.kitchen_outlet_2

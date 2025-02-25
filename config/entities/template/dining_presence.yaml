@@ -1,0 +1,7 @@
+binary_sensor:
+  - default_entity_id: "binary_sensor.dining_presence"
+    name: dining_presence
+    state: "{{ is_state('binary_sensor.dining_motion_1', 'on') or is_state('binary_sensor.dining_presence_1', 'on') }}"
+    device_class: presence
+    attributes:
+      dark: "{{ is_state_attr('binary_sensor.dining_presence_1', 'dark', true) }}"

@@ -1,0 +1,7 @@
+binary_sensor:
+  - default_entity_id: binary_sensor.hall_presence
+    unique_id: hall_presence
+    state: "{{ is_state('binary_sensor.hall_presence_1', 'on') or is_state('binary_sensor.hall_presence_2', 'on') }}"
+    device_class: presence
+    attributes:
+      dark: "{{ states('sensor.hall_illuminance') | float(0) < 20 }}"

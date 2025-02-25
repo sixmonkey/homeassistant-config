@@ -1,0 +1,7 @@
+binary_sensor:
+  - default_entity_id: "binary_sensor.living_presence"
+    name: living_presence
+    state: "{{ is_state('binary_sensor.living_presence_1', 'on') }}"
+    device_class: presence
+    attributes:
+      dark: "{{ is_state_attr('binary_sensor.living_presence_1', 'dark', true) }}"

@@ -1,0 +1,103 @@
+aspect_ratio: 1/1
+show_state: false
+show_name: true
+name: |
+  [[[
+      var state = '';
+      const numeric_state = parseFloat(parseInt(entity.state));
+      var font_size = '1rem';
+      var unit = entity.attributes.unit_of_measurement || '';
+  
+      if(unit == '°C') {
+        unit = '°';
+      }
+  
+      if (!entity || entity.state === 'unavailable' || entity.state === 'unknown') {
+          state = 'N/A';
+      }
+      if (entity.entity_id.startsWith('binary_sensor.')) {
+          state = '';
+      }
+      if(!isNaN(numeric_state)) {
+         state = numeric_state;
+      }
+  
+      if(state.toString().length > 3) {
+        font_size = '0.8rem';
+      } else  {
+        state = state + `<span style="font-size:.5em">${unit}</span>`;
+      }
+      return `<span style="font-size:${font_size}">${state}</span>`;
+  ]]]
+styles:
+  card:
+    - border-radius: 100%
+    - background: var(--button-card-background-color)
+    - font-size: 1rem
+  img_cell:
+    - width: 100%
+    - height: 100%
+    - position: absolute
+    - top: 0
+    - left: 0
+    - opacity: .7
+    - z-index: 0
+    - display: flex
+  grid:
+    - grid-template-areas: '"i" "s" "n"'
+    - grid-template-rows: 1fr min-content min-content
+  icon:
+    - color: var(--paper-item-icon-color)
+    - width: 60%
+    - height: 60%
+    - position: relative
+    - z-index: 1
+  state:
+    - position: absolute
+    - top: 0
+    - left: 0
+    - width: 50%
+    - height: 50%
+
+    - text-overflow: ellipsis
+    - white-space: nowrap
+    - overflow: hidden
+    - position: absolute
+    - z-index: 1
+  name:
+    - position: absolute
+    - top: 0
+    - left: 0
+    - width: 100%
+    - height: 100%
+    - font-weight: 800
+    - text-overflow: ellipsis
+    - white-space: nowrap
+    - overflow: hidden
+    - position: absolute
+    - z-index: 1
+    - text-shadow: 0px 0px 0px rgba(0, 0, 0, 0.8);
+
+    - display: flex
+    - align-items: center
+    - justify-content: center
+state:
+  - value: 'off'
+    styles:
+      img_cell:
+        - opacity: .7
+  - value: 'on'
+    styles:
+      img_cell:
+        - opacity: 1
+      icon:
+        - color: var(--paper-item-icon-color)
+        - position: relative
+        - z-index: 1
+  - value: 'unavailable'
+    styles:
+      icon:
+        - filter: brightness(0.5)
+        - color: var(--paper-item-icon-color)
+        - width: 70%
+        - height: 70%

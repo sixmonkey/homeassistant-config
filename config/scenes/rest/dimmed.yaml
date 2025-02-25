@@ -1,0 +1,12 @@
+id: rest_dimmed
+name: rest_dimmed
+entities:
+  light.rest_ceiling_1:
+    state: true
+    brightness: 1
+
+  switch.rest_adaptive_lighting:
+    state: false
+
+  input_boolean.rest_motion_triggered:
+    state: true

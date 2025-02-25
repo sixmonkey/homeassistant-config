@@ -1,0 +1,20 @@
+---
+# Configures the official Home Assistant frontend.
+#
+# https://www.home-assistant.io/integrations/frontend/
+#
+frontend:
+  # Custom cards/modules are loaded globally here, because this HA instance runs
+  # Lovelace in storage mode where YAML `lovelace.resources` are ignored.
+  extra_module_url:
+    - /hacsfiles/lovelace-card-mod/card-mod.js
+    - /hacsfiles/button-card/button-card.js
+    - /hacsfiles/lovelace-layout-card/layout-card.js
+    - /hacsfiles/decluttering-card/decluttering-card.js
+    - /hacsfiles/lovelace-auto-entities/auto-entities.js
+    - /hacsfiles/themable-grid/themable-grid.js
+    - /hacsfiles/clock-weather-card/clock-weather-card.js
+    - /hacsfiles/better-moment-card/better-moment-card.js
+    - /hacsfiles/kiosk-mode/kiosk-mode.js
+  # We can define additional/custom themes for the frontend here.
+  themes: !include_dir_merge_named ../../lovelace/themes

@@ -1,0 +1,6 @@
+binary_sensor:
+  - default_entity_id: binary_sensor.kitchen_presence
+    state: "{{ is_state('binary_sensor.kitchen_motion_1', 'on') or is_state('binary_sensor.kitchen_presence_1', 'on') }}"
+    device_class: motion
+    attributes:
+      dark: "{{ is_state_attr('binary_sensor.kitchen_presence_1', 'dark', true) }}"

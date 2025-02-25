@@ -1,0 +1,16 @@
+id: kitchen_lit
+name: kitchen_lit
+entities:
+  light.kitchen_ceiling_1:
+    state: true
+    brightness: 1
+  light.kitchen_ceiling_2:
+    state: true
+    brightness: 1
+  light.kitchen_aside_1:
+    state: false
+  light.kitchen_aside_2:
+    state: true
+
+  switch.kitchen_adaptive_lighting:
+    state: true

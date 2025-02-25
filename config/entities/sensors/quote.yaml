@@ -1,0 +1,8 @@
+platform: rest
+resource: https://api.zitat-service.de/v1/quote?language=de&categoryID=381
+name: "Random Quote"
+value_template: "{{ value_json.quote }}"
+json_attributes:
+  - authorName
+  - link
+scan_interval: 36000000

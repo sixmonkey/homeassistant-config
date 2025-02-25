@@ -1,0 +1,69 @@
+# lovelace_gen
+
+- title: {{ title }}
+  path: {{ path }}
+  icon: {{ icon }}
+  type: custom:grid-layout
+  background: radial-gradient(circle,rgba(63, 94, 251, 1) 0%, rgba(252, 70, 107, 1) 100%), bottom / cover no-repeat fixed
+  layout:
+    padding: 0
+    margin: 0
+    min-height: 100dvh
+    grid-template-columns: 1fr
+    grid-template-rows: auto 1fr
+    grid-template-areas: |
+      "sidebar"
+      "main"
+    mediaquery:
+      "(min-width: 768px)":
+        grid-template-columns: 350px 1fr
+        grid-template-rows: 1fr
+        grid-template-areas: |
+          "sidebar main"
+  cards:
+    - type: vertical-stack
+      card_mod:
+        style:
+          .: |
+            #root {
+                padding: 0 16px;
+                box-sizing: border-box;
+            }
+            @media (min-width: 768px) {
+              #root {
+                padding: 0 32px;
+              }
+            }
+      view_layout:
+        grid-area: main
+      cards:
+        {% block main %}{% endblock %}
+
+    - type: vertical-stack
+      card_mod:
+        style:
+          .: |
+            :host {
+              --ha-card-background: transparent;
+              --divider-color: transparent;
+              --ha-card-box-shadow: none;
+            }
+            #root {
+              gap: var(--vertical-stack-card-gap, var(--stack-card-gap, 8px));
+              flex-direction: column;
+              flex: 1 1 0%;
+              min-height: calc(100vh - var(--header-height));
+              display: flex;
+              box-sizing: border-box;
+              padding: 32px 16px 0 16px;
+            }
+            @media (min-width: 768px) {
+              #root {
+                backdrop-filter: blur(10px) brightness(0.5) !important;
+                padding: 0 16px;
+              }
+            }
+      view_layout:
+        grid-area: sidebar
+      cards:
+        {% block sidebar %}{% endblock %}

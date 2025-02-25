@@ -1,0 +1,11 @@
+template: base_button
+show_state: false
+tap_action:
+  action: navigate
+  navigation_path: >
+    [[[ return variables.to; ]]]
+styles:
+  grid:
+    - grid-template-areas: '"i" "s" "n"'
+  state:
+    - visibility: hidden

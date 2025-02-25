@@ -1,0 +1,14 @@
+name: !secret name_girl
+icon: mdi:face-woman
+entities:
+  - scene.girl_dark
+  - scene.girl_dimmed
+  - scene.girl_lit
+  - scene.girl_bright
+  - scene.girl_brighter
+
+  - light.girl_ceiling_1
+  - light.girl_desk_1
+  - light.girl_aside_1
+
+  - switch.girl_adaptive_lighting

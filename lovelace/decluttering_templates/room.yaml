@@ -1,0 +1,129 @@
+default:
+  title: "Küche"
+  room: "kitchen"
+
+card:
+  type: vertical-stack
+  cards:
+    - type: custom:button-card
+      name: "[[title]]"
+      template: title
+
+    - type: custom:auto-entities
+      card:
+        type: custom:themable-grid
+        gap: 8px
+        breakpoints:
+          - name: mobile
+            mq: "(max-width: 767px)"
+            columns: 5
+          - name: tablet
+            mq: "(min-width: 768px) and (max-width: 1023px)"
+            columns: 8
+          - name: desktop-small
+            mq: "(min-width: 1024px)"
+            columns: 10
+
+      card_param: cards
+      show_empty: false
+      filter:
+        include:
+          - domain: sensor
+            group: "group.[[room]]"
+            options:
+              type: custom:button-card
+              template: sensor
+          - domain: binary_sensor
+            group: "group.[[room]]"
+            options:
+              type: custom:button-card
+              template: binary_sensor
+      sort:
+        method: attribute
+        attribute: order
+
+    - type: custom:button-card
+      name: "Szenen"
+      template: subtitle
+
+    - type: custom:auto-entities
+      card:
+        type: custom:themable-grid
+        gap: 16px
+        breakpoints:
+          - name: mobile
+            mq: "(max-width: 767px)"
+            columns: 3
+          - name: desktop-small
+            mq: "(min-width: 1024px)"
+            columns: 5
+
+      card_param: cards
+      show_empty: false
+      filter:
+        include:
+          - entity_id: "switch.scene_[[room]]*"
+            options:
+              type: custom:button-card
+              template: entity_button
+      sort:
+        method: attribute
+        attribute: order
+
+    - type: custom:button-card
+      name: "Lichter"
+      template: subtitle
+
+    - type: custom:auto-entities
+      card:
+        type: custom:themable-grid
+        gap: 16px
+        breakpoints:
+          - name: mobile
+            mq: "(max-width: 767px)"
+            columns: 3
+          - name: desktop-small
+            mq: "(min-width: 1024px)"
+            columns: 5
+
+      card_param: cards
+      show_empty: false
+      filter:
+        include:
+          - group: "group.[[room]]"
+            domain: light
+            options:
+              type: custom:button-card
+              template: light_button
+      sort:
+        method: attribute
+        attribute: order
+
+    - type: custom:button-card
+      name: "Schalter"
+      template: subtitle
+
+    - type: custom:auto-entities
+      card:
+        type: custom:themable-grid
+        gap: 16px
+        breakpoints:
+          - name: mobile
+            mq: "(max-width: 767px)"
+            columns: 3
+          - name: desktop-small
+            mq: "(min-width: 1024px)"
+            columns: 5
+
+      card_param: cards
+      show_empty: false
+      filter:
+        include:
+          - group: "group.[[room]]"
+            domain: input_boolean
+            options:
+              type: custom:button-card
+              template: light_button
+      sort:
+        method: attribute
+        attribute: order

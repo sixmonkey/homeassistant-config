@@ -1,0 +1,52 @@
+template: base_button
+show_state: true
+tap_action:
+  action: navigate
+  navigation_path: >
+    [[[ return "/lovelace-home/" + entity.entity_id.split('.')[1]; ]]]
+state_display: >
+  [[[
+    try {
+      const room = entity && entity.entity_id ? entity.entity_id.split('.')[1] : '';
+      const temp = room ? states[`sensor.${room}_temperature`] : null;
+      const members = (entity && entity.attributes && entity.attributes.entity_id) || [];
+      const lightsOn = members
+        .filter(id => id.startsWith('light.'))
+        .filter(id => states[id] && states[id].state === 'on').length;
+      const parts = [];
+      if (temp && temp.state && !['unknown', 'unavailable', 'none'].includes(temp.state)) {
+        const n = parseFloat(temp.state);
+        if (!Number.isNaN(n)) parts.push(Math.round(n) + '°');
+      }
+      if (lightsOn > 0) parts.push(lightsOn + ' 💡');
+      return parts.length ? parts.join(' · ') : ' ';
+    } catch (e) {
+      return ' ';
+    }
+  ]]]
+styles:
+  grid:
+    - grid-template-areas: '"i" "s" "n"'
+  state:
+    - font-size: 10px
+    - font-weight: 400
+    - justify-self: start
+    - color: var(--secondary-text-color)
+    - white-space: nowrap
+    - overflow: hidden
+    - text-overflow: ellipsis
+    - max-width: 100%
+state:
+  - value: 'off'
+    styles:
+      card:
+        - filter: none
+      icon:
+        - color: var(--state-inactive-color)
+
+  - value: 'on'
+    styles:
+      card:
+        - filter: none
+      icon:
+        - color: var(--state-active-color, #f4d06f)

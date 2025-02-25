@@ -1,0 +1,28 @@
+# zones
+zone.home:
+  radius: 10
+
+# lights
+light.living_desk_1:
+  name: "Häuschen oben"
+  icon: mdi:home
+light.living_desk_2:
+  name: "Häuschen unten"
+  icon: mdi:home
+
+group.living:
+  order: 10
+group.dining:
+  order: 9
+group.kitchen:
+  order: 8
+group.boy:
+  order: 7
+group.girl:
+  order: 6
+group.bath:
+  order: 5
+group.rest:
+  order: 4
+group.hall:
+  order: 3

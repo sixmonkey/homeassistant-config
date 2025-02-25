@@ -1,0 +1,38 @@
+default:
+  title: "Buttons"
+  entity_filter: "*"
+  group_filter: "*"
+  domain_filter: "*"
+  button_template: "base_button"
+
+card:
+  type: vertical-stack
+  cards:
+  - type: custom:button-card
+    name: "[[title]]"
+    template: subtitle
+
+  - type: custom:auto-entities
+    card:
+      type: custom:layout-card
+      layout_type: grid
+      layout:
+        grid-template-columns: repeat(auto-fill, minmax(64px, 1fr))
+        grid-gap: 16px
+        mediaquery:
+          "(min-width: 768px)":
+            grid-template-columns: repeat(auto-fill, minmax(96px, 1fr))
+
+
+    card_param: cards
+    show_empty: false
+    filter:
+      include:
+        - entity_id: "[[entity_filter]]"
+          options:
+            type: custom:button-card
+            template: "[[button_template]]"
+
+    sort:
+      method: attribute
+      attribute: order

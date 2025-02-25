@@ -1,0 +1,12 @@
+id: hall_lit
+name: hall_lit
+entities:
+  light.hall_ceiling_1:
+    state: true
+    brightness: 1
+
+  switch.hall_adaptive_lighting:
+    state: true
+
+  input_boolean.hall_motion_triggered:
+    state: true

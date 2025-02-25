@@ -1,0 +1,7 @@
+---
+# This handles the loading of my scripts
+#
+# https://www.home-assistant.io/docs/script/
+#
+script: !include ../../scripts.yaml
+script split: !include_dir_named ../scripts

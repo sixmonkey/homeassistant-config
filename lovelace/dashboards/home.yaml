@@ -1,0 +1,690 @@
+kiosk_mode:
+  hide_header: true
+  non_admin_settings:
+    hide_sidebar: true
+
+layout: &dashboard_layout
+  icon: mdi:home
+  type: custom:grid-layout
+  background: radial-gradient(circle,rgba(63, 94, 251, 1) 0%, rgba(252, 70, 107, 1) 100%), bottom / cover no-repeat fixed
+  layout:
+    padding: 0
+    margin: 0
+    height: 100dvh
+    grid-template-columns: 1fr
+    grid-template-rows: 1fr
+    grid-template-areas: |
+      "sidebar main"
+    mediaquery:
+      "(min-width: 768px)":
+        grid-template-columns: 350px 1fr
+
+sidebar: &sidebar
+  type: vertical-stack
+  card_mod:
+    style:
+      .: |
+        :host {
+          --ha-card-background: transparent;
+          --divider-color: transparent;
+          --ha-card-box-shadow: none;
+        }
+        #root {
+          backdrop-filter: blur(10px) brightness(0.5) !important;
+          padding: 0 16px;
+          max-height: 100%;
+          overflow: hidden;
+          position: fixed;
+          width: 350px;
+          box-sizing: border-box;
+        }
+  view_layout:
+    grid-area: sidebar
+
+main: &main
+  type: vertical-stack
+  card_mod:
+    style:
+      .: |
+        #root {
+          padding: 0 32px;
+        }
+  view_layout:
+    grid-area: main
+
+title: Home
+views:
+  #### Home
+  - <<: *dashboard_layout
+    title: Home
+
+    cards:
+      - <<: *sidebar
+        cards:
+          - type: custom:better-moment-card
+            moment:
+              - format: HH:mm:ss
+                parentStyle: font-size:3rem;font-weight:400;
+              - format: cccc, dd MMMM
+                locale: de
+                parentStyle: font-size:1.6em;
+
+          - type: markdown
+            content: >-
+              {% set wetter = {
+                'sunny': '☀️',
+                'partlycloudy': '⛅',
+                'cloudy': '☁️',
+                'rainy': '🌧️',
+                'pouring': '⛈️',
+                'snowy': '❄️',
+                'fog': '🌫️',
+                'clear-night': '🌙',
+                'lightning-rainy': '⛈️'
+              } %}
+              {% set stunde = now().hour %}
+              {% set temp = state_attr('weather.forecast_lovenest', 'temperature') | float | round(0) %}
+              {% set temp_in = states('sensor.living_temperature') | float | round(0) %}
+              {% set lichter = states.light | selectattr('state','eq','on') | list | count %}
+              {% set next_trash = states('sensor.next_trash') | int(-1) %}
+
+              {% if stunde < 12 %}
+              Guten Morgen 🌞,<br>
+              {% elif stunde < 18 %}
+              Guten Tag 🌞,<br>
+              {% else %}
+              Guten Abend 🌙,<br>
+              {% endif %}
+              Draußen sind es gerade {{ temp }}°C {{ wetter[states('weather.forecast_lovenest')] or '🌡️' }},
+              in der Wohnung etwa {{ temp_in }}°C.
+              {% if lichter == 0 %}
+              Im Moment ist alles dunkel 🌚.
+              {% elif lichter == 1 %}
+              Im Moment brennt ein Licht 💡.
+              {% else %}
+              Im Moment brennen {{ lichter }} Lichter 💡.
+              {% endif %}
+
+              {% if stunde < 12 %}
+              {% if is_state('calendar.betreuung','on') %}
+              Die Kids sind heute da 💖,
+              {% else %}
+              Die Kids sind heute nicht da 😞,
+              {% endif %}
+              und der nächste Bus zum Hauptbahnhof fährt in {{ states('sensor.bus_richtung_hauptbahnhof') }} Minuten 🚌.
+
+              {% if next_trash == 0 %}
+              Außerdem wird heute {{ state_attr('sensor.next_trash', 'type') }} abgeholt.
+              {% endif %}
+              {% endif %}
+
+              {% if stunde >= 18 %}
+              {% if next_trash == 1 %}
+              Denk daran: Morgen wird {{ state_attr('sensor.next_trash', 'type') }} abgeholt 🗑️.
+              {% endif %}
+              Hab eine ruhige Nacht 💤
+              {% endif %}
+
+          - type: entities
+            entities:
+              - entity: weather.forecast_lovenest
+                name: " "
+              - entity: sensor.bus_richtung_hauptbahnhof
+                name: " "
+              - entity: sensor.wama_endzeit_des_programms
+                name: " "
+                icon: mdi:washing-machine
+              - entity: sensor.next_trash
+                name: " "
+
+      - <<: *main
+        cards:
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - entity_filter: "group.*"
+              - title: Räume
+              - button_template: "room_button"
+
+          - type: vertical-stack
+            cards:
+              - type: custom:button-card
+                name: "Dienste"
+                template: subtitle
+
+              - type: custom:layout-card
+                layout_type: grid
+                layout:
+                  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr))
+                  grid-gap: 16px
+                cards:
+                  - type: custom:button-card
+                    template: nav_button
+                    icon: mdi:music
+                    name: Musik
+                    variables:
+                      to: "/lovelace-home/music"
+
+  #### Wohnzimmer
+  - <<: *dashboard_layout
+    title: Wohnzimmer
+    path: living
+    cards:
+      - <<: *sidebar
+        cards:
+          - type: custom:button-card
+            name: Wohnzimmer
+            template: title
+
+          - type: custom:auto-entities
+            card:
+              type: custom:layout-card
+              layout_type: grid
+              layout:
+                grid-template-columns: repeat(auto-fill, minmax(40px, 1fr))
+                grid-gap: 8px
+            card_param: cards
+            show_empty: false
+            filter:
+              include:
+                - domain: sensor
+                  group: "group.living"
+                  options:
+                    type: custom:button-card
+                    template: sensor
+                - domain: binary_sensor
+                  group: "group.living"
+                  options:
+                    type: custom:button-card
+                    template: binary_sensor
+            sort:
+              method: attribute
+              attribute: order
+
+          - type: markdown
+            content: >-
+              {% set temp = states('sensor.living_temperature') | float | round(1) %}
+              {% set hum = states('sensor.living_humidity') | float | round(0) %}
+              {% set lichter = states.light | selectattr('state','eq','on') | selectattr('entity_id','match','.*living.*') | list | count %}
+              {% set praesenz = is_state('binary_sensor.living_presence_1', 'on') %}
+
+              {% if praesenz %}
+              Im Wohnzimmer ist gerade jemand unterwegs 🚶.<br>
+              {% else %}
+              Das Wohnzimmer wirkt im Moment still und leer 🌚.<br>
+              {% endif %}
+
+              Hier sind es etwa **{{ temp }}°C** bei **{{ hum }} % Luftfeuchtigkeit** 🌡️.
+
+              {% if lichter == 0 %}
+              Die Lichter sind aus, es ist ruhig und dunkel.<br>
+              {% elif lichter == 1 %}
+              Ein einzelnes Licht brennt noch und sorgt für etwas Helligkeit 💡.<br>
+              {% else %}
+              Insgesamt brennen gerade **{{ lichter }} Lichter** im Raum 💡.<br>
+              {% endif %}
+
+      - <<: *main
+        cards:
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - title: Szenen
+              - entity_filter: "switch.scene_living_*"
+              - button_template: "entity_button"
+
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - title: Lampen
+              - entity_filter: "light.living_*_*"
+              - button_template: "entity_button"
+
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - title: Schalter
+              - entity_filter: "input_boolean.living*"
+              - button_template: "entity_button"
+
+  #### Esszimmer
+
+  #### Girl
+  - <<: *dashboard_layout
+    title: !secret name_girl
+    path: girl
+    cards:
+      - <<: *sidebar
+        cards:
+          - type: custom:button-card
+            name: !secret name_girl
+            template: title
+
+          - type: custom:auto-entities
+            card:
+              type: custom:layout-card
+              layout_type: grid
+              layout:
+                grid-template-columns: repeat(auto-fill, minmax(40px, 1fr))
+                grid-gap: 8px
+            card_param: cards
+            show_empty: false
+            filter:
+              include:
+                - domain: sensor
+                  group: "group.girl"
+                  options:
+                    type: custom:button-card
+                    template: sensor
+                - domain: binary_sensor
+                  group: "group.girl"
+                  options:
+                    type: custom:button-card
+                    template: binary_sensor
+            sort:
+              method: attribute
+              attribute: order
+
+      - <<: *main
+        cards:
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - title: Szenen
+              - entity_filter: "switch.scene_girl_*"
+              - button_template: "entity_button"
+
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - title: Lampen
+              - entity_filter: "light.girl_*_*"
+              - button_template: "entity_button"
+
+  #### Boy
+  - <<: *dashboard_layout
+    title: !secret name_boy
+    path: boy
+    cards:
+      - <<: *sidebar
+        cards:
+          - type: custom:button-card
+            name: !secret name_boy
+            template: title
+
+          - type: custom:auto-entities
+            card:
+              type: custom:layout-card
+              layout_type: grid
+              layout:
+                grid-template-columns: repeat(auto-fill, minmax(40px, 1fr))
+                grid-gap: 8px
+            card_param: cards
+            show_empty: false
+            filter:
+              include:
+                - domain: sensor
+                  group: "group.boy"
+                  options:
+                    type: custom:button-card
+                    template: sensor
+                - domain: binary_sensor
+                  group: "group.boy"
+                  options:
+                    type: custom:button-card
+                    template: binary_sensor
+            sort:
+              method: attribute
+              attribute: order
+
+      - <<: *main
+        cards:
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - title: Szenen
+              - entity_filter: "switch.scene_boy_*"
+              - button_template: "entity_button"
+
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - title: Lampen
+              - entity_filter: "light.boy_*_*"
+              - button_template: "entity_button"
+
+  #### Kitchen
+  - <<: *dashboard_layout
+    title: Küche
+    path: kitchen
+    cards:
+      - <<: *sidebar
+        cards:
+          - type: custom:button-card
+            name: Küche
+            template: title
+
+          - type: custom:auto-entities
+            card:
+              type: custom:layout-card
+              layout_type: grid
+              layout:
+                grid-template-columns: repeat(auto-fill, minmax(40px, 1fr))
+                grid-gap: 8px
+            card_param: cards
+            show_empty: false
+            filter:
+              include:
+                - domain: sensor
+                  group: "group.kitchen"
+                  options:
+                    type: custom:button-card
+                    template: sensor
+                - domain: binary_sensor
+                  group: "group.kitchen"
+                  options:
+                    type: custom:button-card
+                    template: binary_sensor
+            sort:
+              method: attribute
+              attribute: order
+
+      - <<: *main
+        cards:
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - title: Szenen
+              - entity_filter: "switch.scene_kitchen_*"
+              - button_template: "entity_button"
+
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - title: Lampen
+              - entity_filter: "light.kitchen_*_*"
+              - button_template: "entity_button"
+
+  #### Bad
+  - <<: *dashboard_layout
+    title: Bad
+    path: bath
+    cards:
+      - <<: *sidebar
+        cards:
+          - type: custom:button-card
+            name: Bad
+            template: title
+
+          - type: custom:auto-entities
+            card:
+              type: custom:layout-card
+              layout_type: grid
+              layout:
+                grid-template-columns: repeat(auto-fill, minmax(40px, 1fr))
+                grid-gap: 8px
+            card_param: cards
+            show_empty: false
+            filter:
+              include:
+                - domain: sensor
+                  group: "group.bath"
+                  options:
+                    type: custom:button-card
+                    template: sensor
+                - domain: binary_sensor
+                  group: "group.bath"
+                  options:
+                    type: custom:button-card
+                    template: binary_sensor
+            sort:
+              method: attribute
+              attribute: order
+
+      - <<: *main
+        cards:
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - title: Szenen
+              - entity_filter: "switch.scene_bath_*"
+              - button_template: "entity_button"
+
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - title: Lampen
+              - entity_filter: "light.bath_*_*"
+              - button_template: "entity_button"
+
+  #### Klo
+  - <<: *dashboard_layout
+    title: Toilette
+    path: rest
+    cards:
+      - <<: *sidebar
+        cards:
+          - type: custom:button-card
+            name: Toilette
+            template: title
+
+          - type: custom:auto-entities
+            card:
+              type: custom:layout-card
+              layout_type: grid
+              layout:
+                grid-template-columns: repeat(auto-fill, minmax(40px, 1fr))
+                grid-gap: 8px
+            card_param: cards
+            show_empty: false
+            filter:
+              include:
+                - domain: sensor
+                  group: "group.rest"
+                  options:
+                    type: custom:button-card
+                    template: sensor
+                - domain: binary_sensor
+                  group: "group.rest"
+                  options:
+                    type: custom:button-card
+                    template: binary_sensor
+            sort:
+              method: attribute
+              attribute: order
+
+      - <<: *main
+        cards:
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - title: Szenen
+              - entity_filter: "switch.scene_rest_*"
+              - button_template: "entity_button"
+
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - title: Lampen
+              - entity_filter: "light.rest_*_*"
+              - button_template: "entity_button"
+
+  #### Flur
+  - <<: *dashboard_layout
+    title: Flur
+    path: hall
+    cards:
+      - <<: *sidebar
+        cards:
+          - type: custom:button-card
+            name: Flur
+            template: title
+
+          - type: custom:auto-entities
+            card:
+              type: custom:layout-card
+              layout_type: grid
+              layout:
+                grid-template-columns: repeat(auto-fill, minmax(40px, 1fr))
+                grid-gap: 8px
+            card_param: cards
+            show_empty: false
+            filter:
+              include:
+                - domain: sensor
+                  group: "group.hall"
+                  options:
+                    type: custom:button-card
+                    template: sensor
+                - domain: binary_sensor
+                  group: "group.hall"
+                  options:
+                    type: custom:button-card
+                    template: binary_sensor
+            sort:
+              method: attribute
+              attribute: order
+
+      - <<: *main
+        cards:
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - title: Szenen
+              - entity_filter: "switch.scene_hall_*"
+              - button_template: "entity_button"
+
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - title: Lampen
+              - entity_filter: "light.hall_*_*"
+              - button_template: "entity_button"
+
+  - <<: *dashboard_layout
+    title: Esszimmer
+    path: dining
+    cards:
+      - <<: *sidebar
+        cards:
+          - type: custom:button-card
+            name: Esszimmer
+            template: title
+
+          - type: custom:auto-entities
+            card:
+              type: custom:layout-card
+              layout_type: grid
+              layout:
+                grid-template-columns: repeat(auto-fill, minmax(40px, 1fr))
+                grid-gap: 8px
+            card_param: cards
+            show_empty: false
+            filter:
+              include:
+                - domain: sensor
+                  group: "group.dining"
+                  options:
+                    type: custom:button-card
+                    template: sensor
+                - domain: binary_sensor
+                  group: "group.dining"
+                  options:
+                    type: custom:button-card
+                    template: binary_sensor
+            sort:
+              method: attribute
+              attribute: order
+
+      - <<: *main
+        cards:
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - title: Szenen
+              - entity_filter: "switch.scene_dining_*"
+              - button_template: "entity_button"
+
+          - type: custom:decluttering-card
+            template: button_list
+            variables:
+              - title: Lampen
+              - entity_filter: "light.dining_*_*"
+              - button_template: "entity_button"
+  #### Musik
+  - title: Musik
+    path: music
+    icon: mdi:home
+    type: custom:grid-layout
+    background: radial-gradient(circle,rgba(63, 94, 251, 1) 0%, rgba(252, 70, 107, 1) 100%), bottom / cover no-repeat fixed
+    layout:
+      padding: 0
+      margin: 0
+      height: 100dvh
+      grid-template-columns: 1fr
+      grid-template-rows: 1fr
+      grid-template-areas: |
+        "header"
+        "main"
+      mediaquery:
+        "(min-width: 768px)":
+          grid-template-rows: 64px 1fr
+    cards:
+      - type: vertical-stack
+        card_mod:
+          style:
+            .: |
+              #root {
+                padding: 0 16px;
+                box-sizing: border-box;
+                backdrop-filter: blur(10px) brightness(0.5) !important;
+                min-height: 50vh !important;
+                max-height: 50vh !important;
+              }
+        cards:
+          - type: custom:button-card
+            name: "Musik"
+            template: title
+
+      - type: vertical-stack
+        view_layout:
+          grid-area: main
+        card_mod:
+          style:
+            .: |
+              #root {
+                padding-top: 16px;
+              }
+        cards:
+          - type: custom:mediocre-multi-media-player-card
+            entity_id: media_player.living_music
+            mode: card
+            height: calc(100dvh - 88px)
+            options:
+              transparent_background_on_home: true
+            media_players:
+              - entity_id: media_player.living_music
+                name: Wohnzimmer
+                ma_entity_id: media_player.living_music
+                can_be_grouped: true
+              - entity_id: media_player.dining_music
+                name: Esszimmer
+                ma_entity_id: media_player.dining_music
+                can_be_grouped: true
+              - entity_id: media_player.kitchen_music
+                name: Küche
+                ma_entity_id: media_player.kitchen_music
+                can_be_grouped: true
+              - entity_id: media_player.boy_music
+                name: Kinderzimmer
+                ma_entity_id: media_player.boy_music
+                can_be_grouped: true
+            card_mod:
+              style:
+                .: |
+                  #mmpc-multi-media-player-card-massive-view-header {
+                    display: none !important;
+                  }
+
+button_card_templates: !include_dir_named ../button_card_templates
+decluttering_templates: !include_dir_named ../decluttering_templates

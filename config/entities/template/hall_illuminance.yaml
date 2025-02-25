@@ -1,0 +1,7 @@
+sensor:
+  - unique_id: hall_illuminance
+    default_entity_id: sensor.hall_illuminance
+    name: "Hall Illuminance"
+    state: "{{ states('sensor.hall_presence_1_illuminance') }}"
+    device_class: illuminance
+    unit_of_measurement: lx

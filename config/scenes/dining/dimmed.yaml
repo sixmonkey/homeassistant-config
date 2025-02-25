@@ -1,0 +1,13 @@
+id: dining_dimmed
+name: dining_dimmed
+entities:
+  light.dining_ceiling_1:
+    state: false
+    brightness: 1
+
+  light.dining_aside_1:
+    state: true
+    brightness: 1
+
+  switch.dining_adaptive_lighting:
+    state: true

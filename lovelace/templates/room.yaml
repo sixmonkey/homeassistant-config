@@ -1,0 +1,67 @@
+# lovelace_gen
+
+{% extends '/config/lovelace/templates/two_column.yaml' %}
+{% block sidebar %}
+      - type: custom:button-card
+        name: "{{ current_room.name }}"
+        template: title
+
+      - type: custom:auto-entities
+        card:
+          type: custom:layout-card
+          layout_type: grid
+          layout:
+                  grid-template-columns: repeat(auto-fill, minmax(32px, 1fr))
+                  grid-gap: 8px
+        card_param: cards
+        show_empty: false
+        filter:
+          include:
+                  - domain: sensor
+                    group: "group.{{ current_room.id }}"
+                    options:
+                            type: custom:button-card
+                            template: sensor
+                  - domain: binary_sensor
+                    group: "group.{{ current_room.id }}"
+                    options:
+                            type: custom:button-card
+                            template: binary_sensor
+        sort:
+          method: attribute
+          attribute: order
+{% endblock %}
+
+{% block main %}
+{% set button_groups = [
+    {'heading': 'Szenen', 'entity_filter': 'switch.scene_' ~ current_room.id ~ '_*', 'button_template': 'entity_button'},
+    {'heading': 'Leuchten', 'entity_filter': 'light.' ~ current_room.id ~ '_*_*', 'button_template': 'light_button'}
+] %}
+  {% for button_group in button_groups %}
+      - type: custom:button-card
+        name: "{{ button_group.heading }}"
+        template: subtitle
+
+      - type: custom:auto-entities
+        card:
+          type: custom:layout-card
+          layout_type: grid
+          layout:
+            grid-template-columns: repeat(auto-fill, minmax(64px, 1fr))
+            grid-gap: 16px
+            mediaquery:
+              "(min-width: 768px)":
+                grid-template-columns: repeat(auto-fill, minmax(96px, 1fr))
+        card_param: cards
+        show_empty: false
+        filter:
+          include:
+            - entity_id: "{{ button_group.entity_filter }}"
+              options:
+                type: custom:button-card
+                template: "{{ button_group.button_template }}"
+        sort:
+          method: attribute
+          attribute: order
+  {% endfor %}
+{% endblock %}

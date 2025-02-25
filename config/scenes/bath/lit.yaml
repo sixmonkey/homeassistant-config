@@ -1,0 +1,38 @@
+id: bath_lit
+name: bath_lit
+entities:
+  light.bath_ceiling_1:
+    state: true
+    brightness: 100
+    color_mode: "rgb"
+    rgb_color:
+      - 255
+      - 146
+      - 39
+
+  light.bath_ceiling_2:
+    state: true
+    brightness: 100
+    color_mode: "rgb"
+    rgb_color:
+      - 255
+      - 146
+      - 39
+
+  light.bath_ceiling_3:
+    state: true
+    brightness: 100
+    color_mode: "rgb"
+    rgb_color:
+      - 255
+      - 146
+      - 39
+
+  light.bath_ceiling_4:
+    state: true
+    brightness: 100
+    color_mode: "rgb"
+    rgb_color:
+      - 255
+      - 146
+      - 39

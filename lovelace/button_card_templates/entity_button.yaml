@@ -1,0 +1,13 @@
+template: base_button
+show_state: true
+state:
+  - value: 'off'
+    styles:
+      img_cell:
+        - opacity: .7
+  - value: 'on'
+    styles:
+      card:
+        - filter: invert(1)
+      icon:
+        - color: '#1D40C2'

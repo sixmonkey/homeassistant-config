@@ -1,0 +1,18 @@
+id: boy_dimmed
+name: boy_dimmed
+entities:
+  light.boy_ceiling_1:
+    state: false
+    brightness: 1
+
+  light.boy_aside_1:
+    state: true
+    brightness: 1
+    rgb_color:
+      - 34
+      - 15
+      - 255
+    effect: none
+
+  light.boy_aside_2:
+    state: true

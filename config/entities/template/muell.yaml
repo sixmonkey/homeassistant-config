@@ -1,0 +1,44 @@
+sensor:
+  - name: "Nächster Müll"
+    default_entity_id: sensor.next_trash
+    unit_of_measurement: "Tage"
+    state: >
+      {% set muell = [
+        {'name': 'Altpapier', 'tage': states('sensor.altpapier') | int(99), 'icon': state_attr('sensor.altpapier', 'icon')},
+        {'name': 'Biomüll', 'tage': states('sensor.biomull') | int(99), 'icon': state_attr('sensor.biomull', 'icon')},
+        {'name': 'Restmüll', 'tage': states('sensor.restmull') | int(99), 'icon': state_attr('sensor.restmull', 'icon')},
+        {'name': 'Wertstoffe', 'tage': states('sensor.wertstoffe') | int(99), 'icon': state_attr('sensor.wertstoffe', 'icon')}
+      ] %}
+      {% set min_tage = muell | map(attribute='tage') | min %}
+      {{ min_tage }}
+    attributes:
+      type: >
+        {% set muell = [
+          {'name': 'Altpapier', 'tage': states('sensor.altpapier') | int(99)},
+          {'name': 'Biomüll', 'tage': states('sensor.biomull') | int(99)},
+          {'name': 'Restmüll', 'tage': states('sensor.restmull') | int(99)},
+          {'name': 'Wertstoffe', 'tage': states('sensor.wertstoffe') | int(99)}
+        ] %}
+        {% set min_tage = muell | map(attribute='tage') | min %}
+        {% set naechste = muell | selectattr('tage', 'eq', min_tage) | list %}
+        {{ naechste | map(attribute='name') | join(' & ') }}
+      label: >
+        {% set min_tage = states('sensor.next_trash') | int %}
+        {% set type = state_attr('sensor.next_trash', 'type') %}
+        {% if min_tage == 0 %}
+          {{ type }} heute
+        {% elif min_tage == 1 %}
+          {{ type }} morgen
+        {% else %}
+          {{ type }} in {{ min_tage }} Tagen
+        {% endif %}
+    icon: >
+      {% set muell = [
+        {'tage': states('sensor.altpapier') | int(99), 'icon': state_attr('sensor.altpapier', 'icon')},
+        {'tage': states('sensor.biomull') | int(99), 'icon': state_attr('sensor.biomull', 'icon')},
+        {'tage': states('sensor.restmull') | int(99), 'icon': state_attr('sensor.restmull', 'icon')},
+        {'tage': states('sensor.wertstoffe') | int(99), 'icon': state_attr('sensor.wertstoffe', 'icon')}
+      ] %}
+      {% set min_tage = muell | map(attribute='tage') | min %}
+      {% set naechste = muell | selectattr('tage', 'eq', min_tage) | list %}
+      {{ naechste | first | attr('icon') or 'mdi:trash-can' }}

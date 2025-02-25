@@ -1,0 +1,6 @@
+binary_sensor:
+    - default_entity_id: binary_sensor.bath_presence
+      state: "{{ is_state('binary_sensor.bath_presence_1_occupancy', 'on') }}"
+      device_class: presence
+      attributes:
+        dark: "{{ is_state('sensor.bath_presence_1_illumination', 'dim') }}"

@@ -1,0 +1,16 @@
+# Lovelace configuration
+# Note: The top-level `lovelace.mode` key is not supported in current HA versions.
+# YAML-mode dashboards are configured per-dashboard via `mode: yaml`.
+#
+# Custom card JS modules are loaded via `frontend.extra_module_url`
+# (see config/integrations/frontend.yaml), because this instance runs
+# Lovelace in storage mode where YAML `lovelace.resources` are ignored.
+
+lovelace:
+  dashboards:
+    lovelace-home:
+      mode: yaml
+      filename: /config/lovelace/dashboards/lovelace-gen.yaml
+      title: Übersicht
+      icon: mdi:home
+      show_in_sidebar: true

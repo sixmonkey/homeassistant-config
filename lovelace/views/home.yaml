@@ -1,0 +1,93 @@
+# lovelace_gen
+{% set title = "Home" %}
+{% set path = "home" %}
+{% set icon = "mdi:home" %}
+
+{% extends '/config/lovelace/templates/two_column.yaml' %}
+
+{% block sidebar %}
+      - type: custom:clock-weather-card
+        entity: weather.forecast_lovenest
+        hide_forecast_section: true
+        time_pattern: "HH:mm:ss"
+        date_pattern: "DDDD"
+        weather_icon_type: fill
+        card_mod:
+          style:
+            .: |
+              clock-weather-card-today-right-wrap-bottom {
+                display: block;
+              }
+
+      - type: markdown
+        content: !include /config/lovelace/config/home_text_content.yaml
+
+      - type: entities
+        title: Anwesenheit & Kalender
+        show_header_toggle: false
+        state_color: true
+        entities:
+          - entity: person.ben
+            name: Ben
+          - entity: calendar.betreuung
+            name: Betreuung
+
+      - type: entities
+        entities:
+          - entity: sensor.bus_richtung_hauptbahnhof
+            name: ' '
+          - entity: sensor.wama_endzeit_des_programms
+            name: ' '
+            icon: mdi:washing-machine
+          - entity: sensor.next_trash
+            name: ' '
+
+{% endblock %}
+
+{% block main %}
+      - type: custom:button-card
+        name: "Räume"
+        template: subtitle
+
+      - type: custom:auto-entities
+        card:
+          type: custom:layout-card
+          layout_type: grid
+          layout:
+            grid-template-columns: repeat(auto-fill, minmax(64px, 1fr))
+            grid-gap: 16px
+            mediaquery:
+              "(min-width: 768px)":
+                grid-template-columns: repeat(auto-fill, minmax(96px, 1fr))
+        card_param: cards
+        show_empty: false
+        filter:
+          include:
+            - entity_id: "group.*"
+              options:
+                type: custom:button-card
+                template: room_button
+        sort:
+          method: attribute
+          attribute: order
+
+      - type: custom:button-card
+        name: "Media"
+        template: subtitle
+
+      - type: custom:layout-card
+        layout_type: grid
+        layout:
+          grid-template-columns: repeat(auto-fill, minmax(64px, 1fr))
+          grid-gap: 16px
+          mediaquery:
+            "(min-width: 768px)":
+              grid-template-columns: repeat(auto-fill, minmax(96px, 1fr))
+        cards:
+          - type: custom:button-card
+            template: nav_button
+            name: Music Assistant
+            icon: mdi:music
+            variables:
+              to: /lovelace-home/music-assistant
+{% endblock %}

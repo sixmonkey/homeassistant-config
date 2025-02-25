@@ -1,0 +1,4 @@
+binary_sensor:
+    - default_entity_id: binary_sensor.rest_presence
+      state: "{{ is_state('binary_sensor.rest_motion_1', 'on') }}"
+      device_class: presence

@@ -1,0 +1,44 @@
+# lovelace_gen
+kiosk_mode:
+  non_admin_settings:
+    hide_sidebar: true
+    hide_header: true
+
+title: Home
+show_in_sidebar: true
+views:
+  {% include '/config/lovelace/views/home.yaml' %}
+  {% for room in _global.rooms %}
+  {% set current_room = room %}
+  {% set path = room.id %}
+  {% set title = room.name %}
+  {% set icon = room.icon %}
+  {% include '/config/lovelace/templates/room.yaml' %}
+  {% endfor %}
+- title: Music Assistant
+  path: music-assistant
+  icon: mdi:music
+  type: sections
+  panel: true
+  sections:
+    - type: grid
+      cards:
+        - type: custom:button-card
+          name: Music Assistant
+          template: title
+        - type: iframe
+          card_mod:
+            style: |
+              ha-card {
+                background: none;
+                box-shadow: none;
+                border: none;
+                width: 100%;
+                height: calc(100vh - var(--header-height) - 140px) !important;
+                min-height: 0 !important;
+              }
+          url: /api/hassio_ingress/mbEdSBiyFgcQFyhuJPrk_bxNV8TBQJ_iLwFmZ8Ejzt4/
+          hide_background: true
+      column_span: 4
+button_card_templates: !include_dir_named ../button_card_templates
+decluttering_templates: !include_dir_named ../decluttering_templates
