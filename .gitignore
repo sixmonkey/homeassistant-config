@@ -7,4 +7,5 @@
 !configuration.yaml
 !ui-lovelace.yaml
 !secrets.example.yaml
+!deploy.sh
 .DS_Store
